@@ -1,28 +1,24 @@
 # 🧠 STOCK PROBLEMS MASTER SHEET
 
+## 🔥 Pattern 1: Single Transaction
 
-# 🔥 Pattern 1: Single Transaction
+### 👉 Best Time to Buy and Sell Stock
 
-## 👉 Best Time to Buy and Sell Stock
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 Buy once, sell once
 Maximize profit
 ```
 
-
-## 🧠 Core Logic
+### 🧠 Core Logic
 
 ```text
 minPrice → best buy so far
 profit = sell - buy
 ```
 
-
-## 🧾 Code
+### 🧾 Code
 
 ```cpp
 int minPrice = INT_MAX, maxProfit = 0;
@@ -33,35 +29,30 @@ for (int price : prices) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 Prefix Minimum
 ```
 
+## 🔥 Pattern 2: Infinite Transactions
 
-# 🔥 Pattern 2: Infinite Transactions
+### 👉 Best Time to Buy and Sell Stock II
 
-## 👉 Best Time to Buy and Sell Stock II
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 Buy and sell multiple times
 Take every profit opportunity
 ```
 
-
-## 🧠 Core Logic
+### 🧠 Core Logic
 
 ```text
 If next price is higher → take profit
 ```
 
-
-## 🧾 Code
+### 🧾 Code
 
 ```cpp
 int profit = 0;
@@ -73,20 +64,17 @@ for (int i = 1; i < prices.size(); i++) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 Greedy (take all increasing slopes)
 ```
 
+## 🔥 Pattern 3: At Most 2 Transactions
 
-# 🔥 Pattern 3: At Most 2 Transactions
+### 👉 Best Time to Buy and Sell Stock III
 
-## 👉 Best Time to Buy and Sell Stock III
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 Split into 2 parts
@@ -94,16 +82,14 @@ Left → max profit
 Right → max profit
 ```
 
-
-## 🧠 Core Logic
+### 🧠 Core Logic
 
 ```text
 leftProfit[i] → best till i
 rightProfit[i] → best from i
 ```
 
-
-## 🧾 Code (Important)
+### 🧾 Code (Important)
 
 ```cpp
 int n = prices.size();
@@ -130,34 +116,29 @@ for (int i = 0; i < n; i++) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 Prefix + Suffix DP
 ```
 
+## 🔥 Pattern 4: At Most K Transactions
 
-# 🔥 Pattern 4: At Most K Transactions
+### 👉 Best Time to Buy and Sell Stock IV
 
-## 👉 Best Time to Buy and Sell Stock IV
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 Generalized DP
 ```
 
-
-## 🧠 State
+### 🧠 State
 
 ```text
 dp[k][i] → max profit with k transactions till day i
 ```
 
-
-## 🧾 Code (Optimized)
+### 🧾 Code (Optimized)
 
 ```cpp
 vector<vector<int>> dp(k+1, vector<int>(n, 0));
@@ -172,34 +153,29 @@ for (int t = 1; t <= k; t++) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 DP + Optimization
 ```
 
+## 🔥 Pattern 5: With Cooldown
 
-# 🔥 Pattern 5: With Cooldown
+### 👉 Best Time to Buy and Sell Stock with Cooldown
 
-## 👉 Best Time to Buy and Sell Stock with Cooldown
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 After selling → 1 day cooldown
 ```
 
-
-## 🧠 States
+### 🧠 States
 
 ```text
 buy, sell, cooldown
 ```
 
-
-## 🧾 Code
+### 🧾 Code
 
 ```cpp
 int buy = -prices[0], sell = 0, cooldown = 0;
@@ -213,34 +189,29 @@ for (int i = 1; i < prices.size(); i++) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 State Machine DP
 ```
 
+## 🔥 Pattern 6: With Transaction Fee
 
-# 🔥 Pattern 6: With Transaction Fee
+### 👉 Best Time to Buy and Sell Stock with Transaction Fee
 
-## 👉 Best Time to Buy and Sell Stock with Transaction Fee
-
-
-## 💡 Idea
+### 💡 Idea
 
 ```text
 Each sell has a fee
 ```
 
-
-## 🧠 Core Logic
+### 🧠 Core Logic
 
 ```text
 Subtract fee while selling
 ```
 
-
-## 🧾 Code
+### 🧾 Code
 
 ```cpp
 int buy = -prices[0], sell = 0;
@@ -251,15 +222,13 @@ for (int i = 1; i < prices.size(); i++) {
 }
 ```
 
-
-## 🎯 Pattern
+### 🎯 Pattern
 
 ```text
 DP with cost adjustment
 ```
 
-
-# 🔥 MASTER PATTERN SUMMARY
+## 🔥 MASTER PATTERN SUMMARY
 
 | Problem Type    | Pattern Used     |
 | --------------- | ---------------- |
@@ -270,8 +239,7 @@ DP with cost adjustment
 | Cooldown        | State Machine DP |
 | Transaction Fee | DP with cost     |
 
-
-# 🧠 HOW TO IDENTIFY IN INTERVIEW
+## 🧠 HOW TO IDENTIFY IN INTERVIEW
 
 ```text
 1. Only one buy/sell → Prefix min
@@ -279,5 +247,3 @@ DP with cost adjustment
 3. Limited K → DP
 4. Restrictions → State machine
 ```
-
-

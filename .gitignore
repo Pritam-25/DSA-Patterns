@@ -5,3 +5,6 @@
 .clang-format
 .idea
 *.iml
+
+.vscode
+**/.vscode
