@@ -2,18 +2,18 @@
 
 This is the **one-stop DP revision notebook** for:
 
-* recognizing DP patterns
-* identifying states
-* writing recurrence
-* choosing loops
-* understanding transitions
-* interview revision
+- recognizing DP patterns
+- identifying states
+- writing recurrence
+- choosing loops
+- understanding transitions
+- interview revision
 
 The patterns shown in your image are the **most repeated parent patterns** in interview DP.
 
-# 🌳 Master DP Pattern Tree
+## 🌳 Master DP Pattern Tree
 
-```text id="5nd7q4"
+```text
 Dynamic Programming
 │
 ├── Fibonacci Pattern
@@ -27,39 +27,39 @@ Dynamic Programming
 └── DP on Trees
 ```
 
-# 🧩 HOW TO IDENTIFY DP
+## 🧩 HOW TO IDENTIFY DP
 
-# ✅ DP Exists When
+### ✅ DP Exists When
 
-## 1️⃣ Choices Exist
+#### 1️⃣ Choices Exist
 
-```text id="r7x8ks"
+```text
 take / not take
 left / right
 buy / sell
 cut / not cut
 ```
 
-## 2️⃣ Overlapping Subproblems
+#### 2️⃣ Overlapping Subproblems
 
 Same states repeat.
 
-## 3️⃣ Optimization / Counting
+#### 3️⃣ Optimization / Counting
 
 Questions ask:
 
-```text id="wdhnfz"
+```text
 minimum
 maximum
 count ways
 possible?
 ```
 
-# 🔥 UNIVERSAL DP TEMPLATE
+## 🔥 UNIVERSAL DP TEMPLATE
 
-## Memoization
+### Memoization
 
-```cpp id="i7nrf7"
+```cpp
 int dfs(state) {
 
     if (base case) {
@@ -76,7 +76,7 @@ int dfs(state) {
 }
 ```
 
-# 🧠 GOLDEN DP QUESTIONS
+## 🧠 GOLDEN DP QUESTIONS
 
 Always ask:
 
@@ -87,13 +87,13 @@ Always ask:
 | What repeats?           | memoization |
 | What is smallest state? | base case   |
 
-# 1️⃣ Fibonacci Pattern
+## 1️⃣ Fibonacci Pattern
 
-# 🧠 Recognition
+### 🧠 Recognition
 
 If problem says:
 
-```text id="lddbwe"
+```text
 1 step or 2 step
 ways
 count paths
@@ -102,64 +102,62 @@ simple recurrence
 
 Think:
 
-```text id="sqn8dx"
+```text
 FIBONACCI DP
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* Fibonacci
-* Climbing Stairs
-* Frog Jump
-* Min Cost Climbing Stairs
+- Fibonacci
+- Climbing Stairs
+- Frog Jump
+- Min Cost Climbing Stairs
 
-# 🧠 State
+### 🧠 State
 
-```cpp id="rr3xdh"
+```cpp
 dp[i]
 ```
 
 Meaning:
 
-```text id="rythpv"
+```text
 answer till index i
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
 Usually:
 
-```text id="f5e4vs"
+```text
 dp[i] depends on previous states
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="9o0h7l"
+```cpp
 dp[i] = dp[i - 1] + dp[i - 2];
 ```
 
-# 🧠 Visualization
+### 🌳 Visualization
 
-```text id="l9kz8j"
+```text
 f(n)
 ├── f(n-1)
 └── f(n-2)
 ```
 
-# 🎯 Key Trick
+### 🎯 Key Trick
 
-Only previous few states matter.
+Only previous few states matter. Usually space optimization possible.
 
-Usually space optimization possible.
+## 2️⃣ 0/1 Knapsack Pattern
 
-# 2️⃣ 0/1 Knapsack Pattern
-
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="s2l3r4"
+```text
 take or not take
 pick once
 subset
@@ -169,41 +167,41 @@ target
 
 Think:
 
-```text id="1v4p0x"
+```text
 0/1 KNAPSACK
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* Subset Sum
-* Partition Equal Subset
-* Target Sum
-* Count Subsets
-* 0/1 Knapsack
+- Subset Sum
+- Partition Equal Subset
+- Target Sum
+- Count Subsets
+- 0/1 Knapsack
 
-# 🧠 State
+### 🧠 State
 
-```cpp id="db3gzd"
+```cpp
 dp[index][target]
 ```
 
 Meaning:
 
-```text id="x0lc7w"
+```text
 answer using index onward
 with remaining target
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
-```text id="es4c8y"
+```text
 Take
 Not Take
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="9wsx4r"
+```cpp
 take = dfs(index + 1, target - arr[index]);
 
 notTake = dfs(index + 1, target);
@@ -211,29 +209,25 @@ notTake = dfs(index + 1, target);
 return take || notTake;
 ```
 
-# 🌳 Visual Tree
+### 🌳 Visual Tree
 
-```text id="p9u1bw"
+```text
 index
 ├── take
 └── not take
 ```
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
-Element usable:
+Element usable: `ONLY ONCE`
 
-```text id="qqi7dg"
-ONLY ONCE
-```
+## 3️⃣ Unbounded Knapsack Pattern
 
-# 3️⃣ Unbounded Knapsack Pattern
-
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="xw9q5m"
+```text
 infinite supply
 reuse allowed
 multiple times
@@ -243,56 +237,52 @@ coin change
 
 Think:
 
-```text id="d1nd2x"
+```text
 UNBOUNDED KNAPSACK
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* Coin Change
-* Coin Change II
-* Rod Cutting
-* Integer Break
+- Coin Change
+- Coin Change II
+- Rod Cutting
+- Integer Break
 
-# 🧠 Difference from 0/1
+### 🧠 Difference from 0/1
 
-## 0/1
+#### 0/1
 
-```cpp id="bjlwmk"
+```cpp
 index + 1
 ```
 
-## Unbounded
+#### Unbounded
 
-```cpp id="gk8h3f"
+```cpp
 same index again
 ```
 
-because reuse allowed.
+Because reuse allowed.
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="i3y4pj"
+```cpp
 take = dfs(index, target - arr[index]);
 
 notTake = dfs(index + 1, target);
 ```
 
-# 🎯 Key Trick
+### 🎯 Key Trick
 
-If reuse allowed:
+If reuse allowed: stay at same index.
 
-```text id="7f3pq9"
-stay at same index
-```
+## 4️⃣ LCS Pattern
 
-# 4️⃣ LCS Pattern
-
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="zlwkgi"
+```text
 two strings
 subsequence
 matching
@@ -303,61 +293,59 @@ convert
 
 Think:
 
-```text id="tlp0sl"
+```text
 LCS PATTERN
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* LCS
-* Longest Palindromic Subsequence
-* Edit Distance
-* Distinct Subsequences
-* Shortest Common Supersequence
+- LCS
+- Longest Palindromic Subsequence
+- Edit Distance
+- Distinct Subsequences
+- Shortest Common Supersequence
 
-# 🧠 State
+### 🧠 State
 
-```cpp id="y3pl1k"
+```cpp
 dp[i][j]
 ```
 
 Meaning:
 
-```text id="gnf92x"
+```text
 answer using suffixes
 from i and j
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
-## Match
+#### Match
 
-```cpp id="7p3bsv"
+```cpp
 1 + dfs(i + 1, j + 1)
 ```
 
-## Not Match
+#### Not Match
 
-```cpp id="l6f0gc"
+```cpp
 max(
     dfs(i + 1, j),
     dfs(i, j + 1)
 )
 ```
 
-# 🎯 Golden Insight
+### 🎯 Golden Insight
 
-Whenever TWO STRINGS appear:
+Whenever TWO STRINGS appear: Think LCS first.
 
-Think LCS first.
+## 5️⃣ LIS Pattern
 
-# 5️⃣ LIS Pattern
-
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="l2q1op"
+```text
 increasing
 decreasing
 sequence
@@ -367,56 +355,50 @@ subset ordering
 
 Think:
 
-```text id="3d5g0n"
+```text
 LIS PATTERN
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* LIS
-* Longest Bitonic
-* Largest Divisible Subset
-* Russian Doll Envelopes
+- LIS
+- Longest Bitonic
+- Largest Divisible Subset
+- Russian Doll Envelopes
 
-# 🧠 State
+### 🧠 State
 
 Usually:
 
-```cpp id="bwsjlwm"
+```cpp
 dp[index]
 ```
 
 or
 
-```cpp id="cw2l1p"
+```cpp
 dp[index][prev]
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
-```text id="c5l0xe"
-take current if valid
-```
-
-# 📦 Structure
-
-```cpp id="i1bjlwm"
+```cpp
 if (arr[index] > arr[prev]) {
     take = 1 + dfs(index + 1, index);
 }
 ```
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
 Previous element matters.
 
-# 6️⃣ Kadane Pattern
+## 6️⃣ Kadane Pattern
 
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="v7q1lx"
+```text
 maximum subarray
 contiguous
 maximum sum
@@ -424,47 +406,44 @@ maximum sum
 
 Think:
 
-```text id="v9m1ru"
+```text
 KADANE
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* Maximum Subarray
-* Maximum Product Subarray
-* Circular Subarray Sum
+- Maximum Subarray
+- Maximum Product Subarray
+- Circular Subarray Sum
 
-# 🧠 State
+### 🧠 State
 
 Usually:
 
-```text id="ihuv9m"
+```text
 current running answer
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="a5t9wq"
+```cpp
 currentSum = max(
     arr[i],
     currentSum + arr[i]
 );
 ```
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
-Either:
+Either extend subarray or start fresh.
 
-* extend subarray
-* start fresh
+## 7️⃣ DP on Grids
 
-# 7️⃣ DP on Grids
-
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="yr3f0g"
+```text
 matrix
 grid
 paths
@@ -474,28 +453,28 @@ bottom-right
 
 Think:
 
-```text id="gq7m2b"
+```text
 GRID DP
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* Unique Paths
-* Min Path Sum
-* Cherry Pickup
-* Falling Path Sum
+- Unique Paths
+- Min Path Sum
+- Cherry Pickup
+- Falling Path Sum
 
-# 🧠 State
+### 🧠 State
 
-```cpp id="qtjlwm"
+```cpp
 dp[row][col]
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
 Usually:
 
-```text id="z3v0mi"
+```text
 up
 left
 down
@@ -503,24 +482,24 @@ right
 diagonal
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="c6t4zy"
+```cpp
 dp[r][c] =
     min(dp[r-1][c], dp[r][c-1]);
 ```
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
 Grid movement creates recurrence.
 
-# 8️⃣ Matrix Chain Multiplication (Partition DP)
+## 8️⃣ Matrix Chain Multiplication (Partition DP)
 
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="z5w8fs"
+```text
 partition
 cut
 burst
@@ -530,40 +509,40 @@ parenthesize
 
 Think:
 
-```text id="w3g9lk"
+```text
 PARTITION DP
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* MCM
-* Burst Balloons
-* Palindrome Partitioning
-* Minimum Cost to Cut Stick
+- MCM
+- Burst Balloons
+- Palindrome Partitioning
+- Minimum Cost to Cut Stick
 
-# 🧠 State
+### 🧠 State
 
-```cpp id="m5y8ut"
+```cpp
 dp[i][j]
 ```
 
 Meaning:
 
-```text id="l7o3re"
+```text
 answer for range i to j
 ```
 
-# 🔥 Transition
+### 🔥 Transition
 
 Try all partitions:
 
-```cpp id="c3t7wa"
+```cpp
 for (int k = i; k < j; k++)
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="m1u7yb"
+```cpp
 answer = min(
     left +
     right +
@@ -571,17 +550,17 @@ answer = min(
 );
 ```
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
 Try every possible cut.
 
-# 9️⃣ DP on Trees
+## 9️⃣ DP on Trees
 
-# 🧠 Recognition
+### 🧠 Recognition
 
 If question says:
 
-```text id="t8w5yl"
+```text
 binary tree
 rob nodes
 diameter
@@ -590,38 +569,38 @@ independent set
 
 Think:
 
-```text id="f7o0nv"
+```text
 TREE DP
 ```
 
-# 📌 Famous Problems
+### 📌 Famous Problems
 
-* House Robber III
-* Diameter of Tree
-* Binary Tree Cameras
+- House Robber III
+- Diameter of Tree
+- Binary Tree Cameras
 
-# 🧠 State
+### 🧠 State
 
 Usually:
 
-```text id="v0p9yt"
+```text
 answer from subtree
 ```
 
-# 📦 Structure
+### 📦 Structure
 
-```cpp id="h4z1lm"
+```cpp
 left = dfs(root->left);
 right = dfs(root->right);
 ```
 
 Combine children answers.
 
-# 🎯 Key Insight
+### 🎯 Key Insight
 
 Each subtree becomes DP state.
 
-# 🔥 SUPER IMPORTANT PATTERN MAP
+## 🔥 SUPER IMPORTANT PATTERN MAP
 
 | Pattern      | Recognition Word    |
 | ------------ | ------------------- |
@@ -635,9 +614,9 @@ Each subtree becomes DP state.
 | Partition DP | cut/split           |
 | Tree DP      | subtree answers     |
 
-# 🧠 FAST INTERVIEW IDENTIFICATION
+## 🧠 FAST INTERVIEW IDENTIFICATION
 
-# If Question Says...
+### If Question Says...
 
 | Clue            | Pattern      |
 | --------------- | ------------ |
@@ -650,9 +629,9 @@ Each subtree becomes DP state.
 | partition       | MCM          |
 | subtree         | Tree DP      |
 
-# 🌟 FINAL DP SOLVING FLOW
+## 🌟 FINAL DP SOLVING FLOW
 
-```text id="dbgv02"
+```text
 Recursion
    ↓
 Memoization
@@ -662,29 +641,29 @@ Tabulation
 Space Optimization
 ```
 
-# 🚀 Ultimate DP Interview Strategy
+## 🚀 Ultimate DP Interview Strategy
 
-## Step 1
+### Step 1
 
 Write recursion first.
 
-## Step 2
+### Step 2
 
 Identify changing variables.
 
 Those become DP dimensions.
 
-## Step 3
+### Step 3
 
 Memoize.
 
-## Step 4
+### Step 4
 
 Convert to tabulation.
 
-# 🏆 GOLDEN RULE
+## 🏆 GOLDEN RULE
 
-```text id="g8m4dw"
+```text
 DP is just recursion +
 caching repeated states.
 ```

@@ -114,13 +114,12 @@ This repository is organized as a dynamic programming roadmap with problem-wise 
 
 <br>
 
-- [ ] [48. Matrix chain multiplication]()
-- [ ] [49. Matrix Chain Multiplication | Bottom-Up]()
-- [ ] [50. Minimum cost to cut the stick]()
-- [ ] [51. Burst balloons]()
-- [ ] [52. Different Ways to Evaluate a Boolean Expression]()
-- [ ] [53. Palindrome partitioning II]()
-- [ ] [54. Partition Array for Maximum Sum]()
+- [x] [48. Matrix chain multiplication](./Dp%20On%20MCM/48%20Matrix%20Chain%20Multiplication/)
+- [ ] [49. Minimum cost to cut the stick]()
+- [ ] [50. Burst balloons]()
+- [ ] [51. Different Ways to Evaluate a Boolean Expression]()
+- [ ] [52. Palindrome partitioning II]()
+- [ ] [53. Partition Array for Maximum Sum]()
 
 </details>
 
@@ -129,7 +128,7 @@ This repository is organized as a dynamic programming roadmap with problem-wise 
 
 <br>
 
-- [ ] [55. Maximum Rectangle Area with all 1's]()
-- [ ] [56. Count Square Submatrices with All Ones]()
+- [ ] [54. Maximum Rectangle Area with all 1's]()
+- [ ] [55. Count Square Submatrices with All Ones]()
 
 </details>
