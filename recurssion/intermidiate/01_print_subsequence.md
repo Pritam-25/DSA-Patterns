@@ -1,384 +1,602 @@
-# 🧠 Generating Subsequences (Recursion + Backtracking)
+# Generating Subsequences (Recursion + Backtracking)
 
-## 🤔 Problem
+## Table of Contents
 
-Given an array `arr`, generate **all possible subsequences**.
+1. [Problem Statement](#1-problem-statement)
+2. [Understanding Subsequences](#2-understanding-subsequences)
+3. [Approach: Take or Not Take](#3-approach-take-or-not-take)
+4. [Recursion Tree](#4-recursion-tree)
+5. [Generate All Subsequences](#5-generate-all-subsequences)
+6. [Store All Subsequences](#6-store-all-subsequences)
+7. [Subsequences with Sum K](#7-subsequences-with-sum-k)
+8. [Count Subsequences with Sum K](#8-count-subsequences-with-sum-k)
+9. [Print Any One Subsequence with Sum K](#9-print-any-one-subsequence-with-sum-k)
+10. [Complexity Analysis](#10-complexity-analysis)
+11. [Quick Revision](#11-quick-revision)
 
-👉 A subsequence is:
+## 1. Problem Statement
 
-- any combination of elements
-- **order preserved**
-- can be empty
+Given an array, generate all its **subsequences** using recursion.
 
-## 💡 Key Idea
+For example:
 
-At every index, you have **2 choices**:
+```cpp
+arr = [3, 1, 2]
+```
+
+The total number of subsequences is:
+
+
+$$2^n = 2^3 = 8$$
+
+
+A subsequence is obtained by deleting zero or more elements from the array without changing the relative order of the remaining elements.
+
+## 2. Understanding Subsequences
+
+For the array:
+
+```cpp
+arr = [3, 1, 2]
+```
+
+All possible subsequences are:
 
 ```text
-1. TAKE the element
-2. NOT TAKE the element
-```
-
-👉 This creates a **binary recursion tree**
-
-## 🌳 Recursion Pattern
-
-```cpp
-f(index, ds)
-```
-
-- `index` → current position
-- `ds` → current subsequence
-
-### Base Case
-
-```cpp
-if (index == n) {
-    print(ds);
-    return;
-}
-```
-
-## 🔁 Core Logic
-
-```cpp
-// TAKE
-ds.push_back(arr[index]);
-f(index + 1, ds);
-
-// BACKTRACK
-ds.pop_back();
-
-// NOT TAKE
-f(index + 1, ds);
-```
-
-## 🧾 Code
-
-```cpp
-class Solution {
-public:
-    void generateSubsequence(int index, vector<int>& ds, vector<int>& arr) {
-        if (index == arr.size()) {
-            // print ds
-            return;
-        }
-
-        // TAKE
-        ds.push_back(arr[index]);
-        generateSubsequence(index + 1, ds, arr);
-
-        // BACKTRACK
-        ds.pop_back();
-
-        // NOT TAKE
-        generateSubsequence(index + 1, ds, arr);
-    }
-};
-```
-
-## 🌳 Recursion Tree (Example: `[3,1,2]`)
-
-![image.png](../../images/print_subsequence_recursion.png)
-
-## 🧾 Output Order
-
-```text
-[3,1,2]
-[3,1]
-[3,2]
+[3, 1, 2]
+[3, 1]
+[3, 2]
 [3]
-[1,2]
+[1, 2]
 [1]
 [2]
 []
 ```
 
-## ⚡ Complexity
+**Important:** The empty subsequence `[]` is also a valid subsequence.
 
-```text
-⏱️ Time: O(2^n)
-📦 Space: O(n) recursion stack
+## 3. Approach: Take or Not Take
+
+At every index, we have exactly two choices:
+
+1. **Take** the current element and add it to the subsequence.
+2. **Not Take** the current element and skip it.
+
+We recursively explore both choices.
+
+### Recursive function
+
+```cpp
+f(index, ds)
 ```
 
-## 🔥 Key Observations
+Where:
 
-### 1. Total subsequences
+- `index` represents the current position in the array.
+- `ds` represents the subsequence being constructed.
 
-```text
-2^n
+### Base case
+
+When `index == arr.size()`, we have processed every element.
+
+At this point, the current subsequence is complete, so we print or store it.
+
+## 4. Recursion Tree
+
+For the array `[3, 1, 2]`, each level represents a decision for one element.
+
+- Left branch: **Take**
+- Right branch: **Not Take**
+
+The recursion tree explores all \(2^3 = 8\) possible subsequences.
+
+![alt text](../diagrams/print_sub_sequence.excalidraw.dark.svg)
+
+## 5. Generate All Subsequences
+
+### C++ Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void generateSubsequences(int index, vector<int>& arr, vector<int>& ds) {
+    // Base case
+    if (index == arr.size()) {
+        // Print the current subsequence
+        for (int x : ds) {
+            cout << x << " ";
+        }
+        cout << endl;
+        return;
+    }
+
+    // Take the current element
+    ds.push_back(arr[index]);
+    generateSubsequences(index + 1, arr, ds);
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take the current element
+    generateSubsequences(index + 1, arr, ds);
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    vector<int> ds;
+
+    generateSubsequences(0, arr, ds);
+
+    return 0;
+}
 ```
 
-👉 Because each element has 2 choices
+### Output
 
-### 2. DFS Execution
+```text
+3 1 2
+3 1
+3 2
+3
+1 2
+1
+2
 
-- Always go **TAKE → TAKE → TAKE**
-- then backtrack
-- then explore **NOT TAKE**
+```
 
-### 3. Backtracking is MUST
+The last line represents the empty subsequence.
+
+### Why do we backtrack?
+
+After exploring the **Take** branch, we remove the last inserted element using:
 
 ```cpp
 ds.pop_back();
 ```
 
-👉 Without this → wrong answers (state pollution)
+This restores the previous state before exploring the **Not Take** branch.
 
-## 🚀 Optimization / Variations
+**Backtracking = Undo the current choice and explore another possibility.**
 
-### 1. Store instead of print
+## 6. Store All Subsequences
 
-```cpp
-ans.push_back(ds);
-```
+Instead of printing subsequences directly, we can store them in a 2D vector.
 
-### 🗒️ Code
+### C++ Code
 
 ```cpp
-class Solution {
-public:
-    void generate(int index, vector<int>& ds, vector<int>& arr, vector<vector<int>>& ans) {
-        if (index == arr.size()) {
-            ans.push_back(ds); // store
-            return;
+#include <bits/stdc++.h>
+using namespace std;
+
+void generateSubsequences(int index, vector<int>& arr, vector<int>& ds, vector<vector<int>>& ans) {
+    if (index == arr.size()) {
+        ans.push_back(ds);
+        return;
+    }
+
+    // Take
+    ds.push_back(arr[index]);
+    generateSubsequences(index + 1, arr, ds, ans);
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take
+    generateSubsequences(index + 1, arr, ds, ans);
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    vector<int> ds;
+    vector<vector<int>> ans;
+
+    generateSubsequences(0, arr, ds, ans);
+
+    for (const auto& subsequence : ans) {
+        cout << "[ ";
+        for (int x : subsequence) {
+            cout << x << " ";
         }
-
-        // TAKE
-        ds.push_back(arr[index]);
-        generate(index + 1, ds, arr, ans);
-
-        // BACKTRACK
-        ds.pop_back();
-
-        // NOT TAKE
-        generate(index + 1, ds, arr, ans);
+        cout << "]" << endl;
     }
 
-    vector<vector<int>> getAllSubsequences(vector<int>& arr) {
-        vector<vector<int>> ans;
-        vector<int> ds;
-        generate(0, ds, arr, ans);
-        return ans;
-    }
-};
+    return 0;
+}
 ```
 
-### ⏰ Complexity
+### Key Difference
+
+| Printing                    | Storing                         |
+| --------------------------- | ------------------------------- |
+| Print at the base case      | `ans.push_back(ds)`             |
+| Does not retain all results | Stores every subsequence        |
+| Lower additional memory     | Requires memory for all results |
+
+## 7. Subsequences with Sum K
+
+### Problem
+
+Given an array and an integer `k`, print all subsequences whose sum equals `k`.
+
+Example:
+
+```cpp
+arr = [3, 1, 2]
+k = 3
+```
+
+Valid subsequences:
 
 ```text
-Time: O(2^n)
-Space: O(2^n * n)
+[3]
+[1, 2]
 ```
 
-### 2. Generate only subsequences with sum = k
+### Approach
 
-👉 Add condition at base case
-
-### 🗒️ Code
+Maintain a running sum:
 
 ```cpp
-class Solution {
-public:
-    void generate(int index, int sum, int k,
-                  vector<int>& ds, vector<int>& arr,
-                  vector<vector<int>>& ans) {
+sum
+```
 
-         // PRUNING (optimization)
-        if (sum > k) return;
+At every index:
 
-        if (index == arr.size()) {
-            if (sum == k) {
-                ans.push_back(ds);
+- **Take:** Add `arr[index]` to the subsequence and increase `sum`.
+- **Not Take:** Skip the element without changing `sum`.
+
+At the base case, print the subsequence only if:
+
+```cpp
+sum == k
+```
+
+### C++ Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+void subsequencesSumK(int index, vector<int>& arr, vector<int>& ds, int sum, int k) {
+    if (index == arr.size()) {
+        if (sum == k) {
+            for (int x : ds) {
+                cout << x << " ";
             }
-            return;
+            cout << endl;
         }
-
-        // TAKE
-        ds.push_back(arr[index]);
-        generate(index + 1, sum + arr[index], k, ds, arr, ans);
-
-        // BACKTRACK
-        ds.pop_back();
-
-        // NOT TAKE
-        generate(index + 1, sum, k, ds, arr, ans);
+        return;
     }
 
-    vector<vector<int>> subsequenceSumK(vector<int>& arr, int k) {
-        vector<vector<int>> ans;
-        vector<int> ds;
-        generate(0, 0, k, ds, arr, ans);  // k = 3
-        return ans;
-    }
-};
+    // Take
+    ds.push_back(arr[index]);
+    subsequencesSumK(index + 1, arr, ds,
+                    sum + arr[index], k);
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take
+    subsequencesSumK(index + 1, arr, ds, sum, k);
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    vector<int> ds;
+    int k = 3;
+
+    subsequencesSumK(0, arr, ds, 0, k);
+
+    return 0;
+}
 ```
 
-### ⏰ Complexity
+### Output
 
 ```text
-Time: O(2^n)
-Space: O(n)
+3
+1 2
 ```
 
-### 🌳 Recursion Tree (Example: `[3,1,2], k = 3`)
+### Pruning / Optimization
 
-![image.png](../../images/generate_subsequence_sum_greater_than_k.png)
-
-![image.png](../diagrams/generate_subsequence_prunning.light.svg)
-![image.png](../diagrams/generate_subsequence_prunning.dark.svg)
-
-### 3. Count no of subsequences with sum = k
-
-#### 🧠 KEY IDEA (VERY IMPORTANT)
-
-👉 Instead of:
+If **all array elements are non-negative**, we can stop exploring a branch whenever:
 
 ```cpp
-print(ds);
+sum > k
 ```
 
-You do:
+Why?
+
+Once the sum exceeds `k`, adding more non-negative elements cannot bring it back down to `k`.
+
+> **Important:** This pruning is not valid for arrays containing negative numbers.
+
+### Optimized C++ Code (Non-negative Elements)
 
 ```cpp
-return 1;   // if valid
-return 0;   // if not valid
-```
+#include <bits/stdc++.h>
+using namespace std;
 
-👉 Then add results from left + right
-
-```cpp
-count = take + notTake
-```
-
-✔ This is the core idea used in recursion counting problems
-
-### 🗒️ Code
-
-```cpp
-class Solution {
-public:
-    int countSubsequence(int index, int sum, int k, vector<int>& arr) {
-
-        // PRUNING (only if all numbers are positive)
-        if (sum > k) return 0;
-
-        // BASE CASE
-        if (index == arr.size()) {
-            if (sum == k) return 1; // found one valid subsequence
-            return 0;
-        }
-
-        // TAKE
-        int take = countSubsequence(index + 1, sum + arr[index], k, arr);
-
-        // NOT TAKE
-        int notTake = countSubsequence(index + 1, sum, k, arr);
-
-        // TOTAL COUNT
-        return take + notTake;
+void subsequencesSumK(int index, vector<int>& arr, vector<int>& ds, int sum, int k) {
+    // Pruning: valid only for non-negative elements
+    if (sum > k) {
+        return;
     }
-};
-```
 
-### 4. Print only ONE valid subsequence
-
-👉 Return boolean and stop early
-
-```text
-🔥 Key Idea
-return true;
-
-👉 This cuts the recursion tree early
-```
-
-### 🗒️ Code
-
-```cpp
-class Solution {
-public:
-    bool generate(int index, int sum, int k,
-                  vector<int>& ds, vector<int>& arr) {
-
-         // PRUNING (optimization)
-        if (sum > k) return false;
-
-        if (index == arr.size()) {
-            if (sum == k) {
-                // print ds
-                return true; // STOP
+    if (index == arr.size()) {
+        if (sum == k) {
+            for (int x : ds) {
+                cout << x << " ";
             }
-            return false;
+            cout << endl;
         }
-
-        // TAKE
-        ds.push_back(arr[index]);
-        if (generate(index + 1, sum + arr[index], k, ds, arr))
-            return true;
-
-        // BACKTRACK
-        ds.pop_back();
-
-        // NOT TAKE
-        if (generate(index + 1, sum, k, ds, arr))
-            return true;
-
-        return false;
+        return;
     }
-};
+
+    // Take
+    ds.push_back(arr[index]);
+    subsequencesSumK(index + 1, arr, ds,
+                    sum + arr[index], k);
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take
+    subsequencesSumK(index + 1, arr, ds, sum, k);
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    vector<int> ds;
+    int k = 3;
+
+    subsequencesSumK(0, arr, ds, 0, k);
+
+    return 0;
+}
 ```
 
-## 🌳 Recursion Tree (Example: `arr = [3,1,2,4], k = 5`)
+### Pruning Recursion Tree
 
-![image.png](../../images/subsequence_sum_early_stop.png)
+![alt text](../diagrams/print_subsequence_prune.dark.svg)
 
-## 🔍 Example
 
-Input:
+## 8. Count Subsequences with Sum K
 
-```text
-arr = [3,1,2]
-```
+### Problem
 
-Output:
+Instead of printing all subsequences with sum `k`, return the **total count**.
 
-```text
-8 subsequences
-```
-
-## ⚡ Quick Checklist
-
-- Always base case → `index == n`
-- Do:
-
-```text
-  TAKE → recurse → BACKTRACK → NOT TAKE
-```
-
-- Track `ds` carefully
-- Think in **tree form**
-
-## 🚀 Pro Tip (VERY IMPORTANT)
-
-Whenever you see:
-
-- "generate all combinations"
-- "subsequence / subset"
-- "include or exclude"
-
-👉 Think:
-
-```text
-Binary Choice → Recursion Tree → 2^n
-```
-
-### ⚠️ Pruning Condition (VERY IMPORTANT)
+For example:
 
 ```cpp
-if (sum > k) return;   // pruning
+arr = [3, 1, 2]
+k = 3
 ```
 
-✅ Valid ONLY when:
->All elements in the array are POSITIVE
+Valid subsequences:
 
-👉 Because once `sum > k`, adding more positive numbers will only increase the sum further — so no valid solution can exist.
+```text
+[3]
+[1, 2]
+```
+
+Therefore:
+
+```text
+Answer = 2
+```
+
+### Approach
+
+At every index, recursively calculate:
+
+- Number of valid subsequences when we **Take** the element.
+- Number of valid subsequences when we **Not Take** the element.
+
+Add both results.
+
+### C++ Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int countSubsequencesSumK(int index, vector<int>& arr, int sum, int k) {
+    if (index == arr.size()) {
+        if (sum == k) {
+            return 1;
+        }
+        return 0;
+    }
+
+    // Take
+    int take = countSubsequencesSumK(
+        index + 1, arr, sum + arr[index], k
+    );
+
+    // Not take
+    int notTake = countSubsequencesSumK(
+        index + 1, arr, sum, k
+    );
+
+    return take + notTake;
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    int k = 3;
+
+    cout << countSubsequencesSumK(0, arr, 0, k);
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+2
+```
+
+### Recurrence
+
+$$
+f(i, sum) = f(i+1, sum+a[i]) + f(i+1, sum)
+$$
+
+Base case:
+
+$$
+f(n, sum) =
+\begin{cases}
+1 & \text{if } sum=k\\
+0 & \text{otherwise}
+\end{cases}
+$$
+
+## 9. Print Any One Subsequence with Sum K
+
+### Problem
+
+Print **only one** subsequence whose sum equals `k`.
+
+If a valid subsequence is found, stop exploring the remaining recursion branches.
+
+### Approach
+
+The recursive function returns a `bool`:
+
+- `true` — a valid subsequence has been found.
+- `false` — no valid subsequence was found in this branch.
+
+If the **Take** branch returns `true`, immediately return `true` without exploring the **Not Take** branch.
+
+### C++ Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool printOneSubsequenceSumK(int index, vector<int>& arr, vector<int>& ds, int sum, int k) {
+    if (index == arr.size()) {
+        return sum == k;
+    }
+
+    // Take
+    ds.push_back(arr[index]);
+
+    if (printOneSubsequenceSumK(index + 1, arr, ds, sum + arr[index], k)) {
+        return true;
+    }
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take
+    if (printOneSubsequenceSumK(index + 1, arr, ds, sum, k)) {
+        return true;
+    }
+
+    return false;
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    vector<int> ds;
+    int k = 3;
+
+    if (printOneSubsequenceSumK(0, arr, ds, 0, k)) {
+        for (int x : ds) {
+            cout << x << " ";
+        }
+    }
+
+    return 0;
+}
+```
+
+### Output
+
+```text
+3
+```
+
+### Important Observation
+
+When the function returns `true`, we **do not backtrack** the successful path. The elements of the valid subsequence remain in `ds`, allowing us to print it in `main()`.
+
+### Recursion Tree
+
+For:
+
+```cpp
+arr = [3, 1, 2, 4]
+k = 5
+```
+
+The recursion stops as soon as it finds a valid subsequence.
+
+![alt text](../diagrams/print_no_of_subsequence_sum_k.excalidraw.dark.svg)
+
+## 10. Complexity Analysis
+
+Let `n` be the number of elements in the array.
+
+### Generate All Subsequences
+
+| Complexity          | Value                                            |
+| ------------------- | ------------------------------------------------ |
+| Time                | $O(2^n)$ recursive calls                         |
+| Auxiliary space     | $O(n)$ recursion stack                           |
+| Subsequence storage | Up to $O(n \cdot 2^n)$ if all results are stored |
+| Space per sequence  | $O(n)$ average length                            |
+
+When printing or copying each subsequence, the total output/copying cost can be $O(n \cdot 2^n)$.
+
+### Sum K Variations
+
+| Variation                         | Time                                  | Auxiliary Space |
+| --------------------------------- | ------------------------------------- | --------------- |
+| Print all subsequences with sum K | $O(2^n)$ worst case, plus output cost | $O(n)$          |
+| Count subsequences with sum K     | $O(2^n)$                              | $O(n)$          |
+| Print one subsequence with sum K  | $O(2^n)$ worst case; may stop early   | $O(n)$          |
+
+## 11. Quick Revision
+
+### Recursion Template
+
+```cpp
+void f(int index, vector<int>& ds) {
+    if (index == n) {
+        // Process subsequence
+        return;
+    }
+
+    // Take
+    ds.push_back(arr[index]);
+    f(index + 1, ds);
+
+    // Backtrack
+    ds.pop_back();
+
+    // Not take
+    f(index + 1, ds);
+}
+```
+
+### Remember
+
+- Every element has **two choices**: Take or Not Take.
+- For `n` elements, total subsequences = \(2^n\).
+- The base case is `index == n`.
+- Use `push_back()` to choose an element.
+- Use `pop_back()` to backtrack.
+- For sum K, maintain a running `sum`.
+- For counting, return `take + notTake`.
+- For printing one answer, return `bool` and stop early.
+- Pruning with `sum > k` requires **non-negative array elements**.
+
+**Core idea:** Recursion explores the choices; backtracking restores the state so the next choice can be explored independently.
