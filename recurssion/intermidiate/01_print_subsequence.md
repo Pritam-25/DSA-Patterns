@@ -11,8 +11,9 @@
 7. [Subsequences with Sum K](#7-subsequences-with-sum-k)
 8. [Count Subsequences with Sum K](#8-count-subsequences-with-sum-k)
 9. [Print Any One Subsequence with Sum K](#9-print-any-one-subsequence-with-sum-k)
-10. [Complexity Analysis](#10-complexity-analysis)
-11. [Quick Revision](#11-quick-revision)
+10. [Check Whether a Subsequence with Sum K Exists](#10-check-whether-a-subsequence-with-sum-k-exists)
+11. [Complexity Analysis](#11-complexity-analysis)
+12. [Quick Revision](#12-quick-revision)
 
 ## 1. Problem Statement
 
@@ -541,7 +542,54 @@ The recursion stops as soon as it finds a valid subsequence.
 
 ![alt text](../diagrams/print_no_of_subsequence_sum_k.excalidraw.dark.svg)
 
-## 10. Complexity Analysis
+## 10. Check Whether a Subsequence with Sum K Exists
+
+### Problem
+
+Return `true` if at least one subsequence has sum `k`; otherwise return `false`. This version does not build or print the subsequence.
+
+### Approach
+
+At each index, try including or skipping the element. As soon as either recursive branch finds a valid subsequence, return `true` and stop searching.
+
+### C++ Code
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool hasSubsequenceSumK(int index, const vector<int>& arr, int sum, int k) {
+    if (index == arr.size()) {
+        return sum == k;
+    }
+
+    // Take the current element
+    if (hasSubsequenceSumK(index + 1, arr, sum + arr[index], k)) {
+        return true;
+    }
+
+    // Skip the current element
+    return hasSubsequenceSumK(index + 1, arr, sum, k);
+}
+
+int main() {
+    vector<int> arr = {3, 1, 2};
+    int k = 3;
+
+    cout << (hasSubsequenceSumK(0, arr, 0, k) ? "Yes" : "No");
+    return 0;
+}
+```
+
+### Output
+
+```text
+Yes
+```
+
+The search may stop early when a matching subsequence is found. In the worst case, it still checks up to `2^n` subsequences.
+
+## 11. Complexity Analysis
 
 Let `n` be the number of elements in the array.
 
@@ -564,7 +612,7 @@ When printing or copying each subsequence, the total output/copying cost can be 
 | Count subsequences with sum K     | $O(2^n)$                              | $O(n)$          |
 | Print one subsequence with sum K  | $O(2^n)$ worst case; may stop early   | $O(n)$          |
 
-## 11. Quick Revision
+## 12. Quick Revision
 
 ### Recursion Template
 

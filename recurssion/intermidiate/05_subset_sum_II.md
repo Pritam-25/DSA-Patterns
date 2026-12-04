@@ -417,5 +417,3 @@ void solve(int index) {
 - The empty subset is included in the answer.
 - Set-based deduplication is correct but performs duplicate work.
 - Duplicate-skipping backtracking is the standard interview solution.
-
-![alt text](image.png)

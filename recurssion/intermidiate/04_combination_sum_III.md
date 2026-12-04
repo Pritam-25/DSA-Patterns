@@ -122,8 +122,6 @@ The valid path is `[1, 3]`; it reaches target `0` with exactly two numbers.
 
 The repository diagram shows the same loop-based decision process:
 
-![Combination Sum III recursion tree](../diagrams/combination_sum_III.excalidraw.dark.svg)
-
 ## 6. C++ Implementation
 
 ```cpp
