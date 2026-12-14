@@ -17,18 +17,17 @@ This repository is organized as a complete graph theory roadmap with topic-wise 
 <details open>
 <summary><strong>2. Problems on BFS/DFS</strong></summary>
 
-- [ ] [5. Number of Provinces]()
-- [ ] [6. Connected Components Problem in Matrix]()
-- [ ] [7. Rotten Oranges]()
-- [ ] [8. Flood Fill Algorithm]()
+- [x] [5. Number of Provinces](./Problem%20on%20BFS%20&%20DFS/05.%20Number%20of%20Provinces/README.md)
+- [x] [6. Flood Fill Algorithm](./Problem%20on%20BFS%20&%20DFS/06.%20Flood%20Fill/README.md)
+- [x] [7. Rotten Oranges](./Problem%20on%20BFS%20&%20DFS/07.%20Rotten%20Oranges/README.md)
+- [ ] [8. Number of Enclaves]()
+- [ ] [9. Distance of Nearest Cell Having One]()
+- [ ] [10. Surrounded Regions]()
+- [ ] [11. Number of Islands]()
 - [ ] [9. Cycle Detection in Undirected Graph (BFS)]()
 - [ ] [10. Detect a Cycle in an Undirected Graph]()
-- [ ] [11. Distance of Nearest Cell Having One]()
-- [ ] [12. Surrounded Regions]()
-- [ ] [13. Number of Enclaves]()
 - [ ] [14. Word Ladder I]()
 - [ ] [15. Word Ladder II]()
-- [ ] [16. Number of Islands]()
 - [ ] [17. Bipartite Graph (DFS)]()
 - [ ] [18. Cycle Detection in Directed Graph (DFS)]()
 
