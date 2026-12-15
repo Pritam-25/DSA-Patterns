@@ -13,7 +13,7 @@
 - []Find the intersection point of Y LL
 - []Detect a loop in LL
 - []Find the starting point in LL
-- []Length of loop in LL- 
+- []Length of loop in LL
 
 - []Reverse LL in group of given size K
 - []Rotate a LL
